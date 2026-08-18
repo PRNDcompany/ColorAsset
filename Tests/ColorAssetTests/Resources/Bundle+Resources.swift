@@ -11,7 +11,7 @@ private class CurrentBundleFinder {}
 
 extension Foundation.Bundle {
     //https://stackoverflow.com/questions/64540082/xcode-12-swiftui-preview-doesnt-work-on-swift-package-when-have-another-swift
-    public static var colorAssetTests: Bundle = {
+    nonisolated(unsafe) public static let colorAssetTests: Bundle = {
         
         /* The name of your local package, prepended by "LocalPackages_" for iOS and "PackageName_" for macOS. You may have same PackageName and TargetName*/
 
