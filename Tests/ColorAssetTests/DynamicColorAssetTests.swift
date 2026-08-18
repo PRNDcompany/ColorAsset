@@ -66,6 +66,26 @@ final class DynamicColorAssetTests: XCTestCase {
         }
     }
     
+    /// 알파만 외관을 안 따르면 어느 외관에도 없는 색이 된다 — red·green·blue와 같은 외관으로 읽어야 한다.
+    func test_alpha는_현재_외관의_값을_돌려준다() throws {
+        let target = ColorAsset(lightHex: "#70727C14", darkHex: "#00000029")
+        
+        light.performAsCurrent {
+            XCTAssertEqual(Converter.convert(target.alpha), Converter.convert(0x14 / 255))
+        }
+        dark.performAsCurrent {
+            XCTAssertEqual(Converter.convert(target.alpha), Converter.convert(0x29 / 255))
+        }
+    }
+    
+    func test_alpha_오버라이드가_있으면_외관과_무관하게_그_값이다() throws {
+        let target = ColorAsset(lightHex: "#70727C14", darkHex: "#00000029")
+            .alpha(AlphaComponent(rawValue: 0.5))
+        
+        light.performAsCurrent { XCTAssertEqual(target.alpha, 0.5) }
+        dark.performAsCurrent { XCTAssertEqual(target.alpha, 0.5) }
+    }
+    
     /// SwiftUI에는 외관별 색을 만드는 API가 없어 UIColor를 경유한다 —
     /// 브리징 과정에서 동적 해석이 살아있는지 왕복으로 확인한다.
     func test_SwiftUI_Color로_브리징해도_동적_해석이_유지된다() throws {

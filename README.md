@@ -44,8 +44,14 @@ Resolution follows the same rules as an asset catalog color: SwiftUI resolves ag
 environment's `colorScheme` (including `preferredColorScheme`), UIKit and AppKit against the
 appearance in effect. Applying `alpha(_:)` overrides the alpha of both appearances.
 
-> On watchOS, and on iOS/tvOS 13 and macOS 10.15, appearance-based resolution is unavailable
-> and the `light` value is used.
+> `toUIColor()` and `toNSColor()` resolve by appearance on every supported OS version.
+> The SwiftUI path bridges through them, so `Color` falls back to the `light` value below
+> iOS/tvOS 14 and macOS 11, where SwiftUI cannot be given a platform color.
+> watchOS has no appearance concept, so the `light` value is used there.
+
+> `Color` built from a `.dynamic` asset is backed by a fresh platform color each time, so two
+> such `Color` values never compare equal. Avoid using them as the value of `onChange(of:)`,
+> `animation(_:value:)`, `task(id:)`, or as a `Set`/`Dictionary` key.
 
 ### In SwiftUI
 
