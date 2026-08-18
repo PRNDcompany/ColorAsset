@@ -19,6 +19,13 @@ public extension ColorAsset {
         }
     }
     
+    /// 라이트·다크 값을 hex로 지정한다. `#RRGGBB`와 `#RRGGBBAA` 모두 받는다.
+    ///
+    /// 의미는 `init(light:dark:)`와 같다.
+    init(lightHex: String, darkHex: String) {
+        self.init(light: ColorAsset(hex: lightHex), dark: ColorAsset(hex: darkHex))
+    }
+    
     init?(hex: String?) {
         guard let hex = hex else {
             return nil

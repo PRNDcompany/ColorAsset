@@ -7,6 +7,9 @@ extension ColorAsset {
     static var baseBlack = ColorAsset(hex: "#000000")
 
     static var basePrimary = ColorAsset(hex: "#88FF44")
+
+    static var baseLabel = ColorAsset(lightHex: "#0D0D0E", darkHex: "#F8F8F9")
+    static var baseBackground = ColorAsset(lightHex: "#FFFFFF", darkHex: "#28282C")
     static var base32 = ColorAsset.basePrimary.alpha(.a32)
     static var base16 = ColorAsset.basePrimary.alpha(.a16)
     static var base8 = ColorAsset.basePrimary.alpha(.a08)

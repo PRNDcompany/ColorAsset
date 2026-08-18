@@ -24,6 +24,29 @@ extension ColorAsset {
 }
 ```
 
+### Dark Mode
+
+Colors that differ by appearance can be declared without an asset catalog.
+
+```swift
+extension ColorAsset {
+    static let label = ColorAsset(lightHex: "#0D0D0E", darkHex: "#F8F8F9")
+
+    // each appearance keeps its own alpha
+    static let line = ColorAsset(lightHex: "#70727C14", darkHex: "#00000029")
+
+    // any ColorAsset composes, not just hex
+    static let point = ColorAsset(light: .brandColor, dark: .primaryColor)
+}
+```
+
+Resolution follows the same rules as an asset catalog color: SwiftUI resolves against the
+environment's `colorScheme` (including `preferredColorScheme`), UIKit and AppKit against the
+appearance in effect. Applying `alpha(_:)` overrides the alpha of both appearances.
+
+> On watchOS, and on iOS/tvOS 13 and macOS 10.15, appearance-based resolution is unavailable
+> and the `light` value is used.
+
 ### In SwiftUI
 
 ```swift
@@ -68,7 +91,7 @@ dependencies: [
 
 ## TODO
 
-- [ ] Support DarkMode
+- [x] Support DarkMode
 - [ ] Support for multiple variants such as size classes
 
 

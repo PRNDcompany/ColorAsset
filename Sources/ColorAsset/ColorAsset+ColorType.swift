@@ -30,6 +30,17 @@ extension ColorAsset.ColorType {
             #else
             return (0,0,0)
             #endif
+            
+        case let .dynamic(light, dark):
+            // `.asset`과 같은 규칙 — 현재 외관으로 해석한 값을 돌려준다.
+            #if canImport(UIKit) && !os(watchOS)
+            let color = ColorAsset(light: light, dark: dark).toUIColor()
+            let components = color.components
+            return (Double(components.red), Double(components.green), Double(components.blue))
+            #else
+            // 외관별 해석이 없는 환경(watchOS)과, 동적 NSColor를 CIColor로 못 바꾸는 AppKit은 라이트로 고정한다.
+            return light.colorType.components
+            #endif
         }
     }
 }

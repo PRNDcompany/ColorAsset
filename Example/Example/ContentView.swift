@@ -11,14 +11,20 @@ struct ContentView: View {
         ColorAsset.basePrimary,
         ColorAsset.base8,
         ColorAsset.base16,
-        ColorAsset.base32
+        ColorAsset.base32,
+        ColorAsset.baseLabel
     ]
     
     var body: some View {
-        Form {
-            ForEach(colors, id: \.self) {
-                Text("This is PRND OpenSource")
-                    .foregroundColor(.asset($0))
+        ZStack {
+            Color.asset(.baseBackground)
+                .ignoresSafeArea()
+            
+            VStack(alignment: .leading) {
+                ForEach(colors, id: \.self) {
+                    Text("This is PRND OpenSource")
+                        .foregroundColor(.asset($0))
+                }
             }
         }
     }
